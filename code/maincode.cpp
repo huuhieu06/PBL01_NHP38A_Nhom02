@@ -4,8 +4,7 @@
 #include <algorithm>
 using namespace std;
 #define MAX 1000
-#define MAX_KH 100
-
+#define MAX_TK 100
 
 
 
@@ -17,10 +16,10 @@ struct User{
     string ten;
     string vaitro;
 };
-User khachhang[MAX_KH];
-int SoLuongKH = 0;
+User taikhoan[MAX_TK];
+int SoLuongTK = 0;
 void DangKy(){
-    if(SoLuongKH > MAX_KH){
+    if(SoLuongTK > MAX_TK){
         cout << "He thong da day tai khoan !" << endl;
     }
     User nguoidung;
@@ -34,7 +33,7 @@ void DangKy(){
     cout <<"Ten nguoi dung: ";
     cin.ignore();
     getline(cin,nguoidung.ten);
-    khachhang[SoLuongKH++] = nguoidung;
+    taikhoan[SoLuongTK++] = nguoidung;
     cout <<"Dang ky tai khoan thanh cong !\n";
 }
 int DangNhap(){
@@ -44,8 +43,8 @@ int DangNhap(){
     cin >> tendangnhap;
     cout << "Mat khau: ";
     cin >> matkhau;
-    for(int i=0; i < SoLuongKH; i++){
-        if(khachhang[i].tendangnhap == tendangnhap && khachhang[i].matkhau == matkhau){
+    for(int i=0; i < SoLuongTK; i++){
+        if(taikhoan[i].tendangnhap == tendangnhap && taikhoan[i].matkhau == matkhau){
             cout << "Dang nhap thanh cong !\n";
             return i;
         }
@@ -104,15 +103,15 @@ int main(){
         cout << "\n===== MENU =====\n";
         cout << "1. Dang ky\n2. Dang nhap\n0. Thoat\nChon: ";
         cin >> choice;
-        if (choice == 1) {
+        if (choice == 1){
             DangKy();
-        } else if (choice == 2) {
+        } else if (choice == 2){
             int index = DangNhap();
-            if (index != -1) {
-                if (khachhang[index].vaitro == "admin") {
-                    TrangChuAdmin(khachhang[index]);
+            if (index != -1){
+                if (taikhoan[index].vaitro == "admin"){
+                    TrangChuAdmin(taikhoan[index]);
                 } else {
-                    TrangChuNhanVien(khachhang[index]);
+                    TrangChuNhanVien(taikhoan[index]);
                 }
             }
         } else {
