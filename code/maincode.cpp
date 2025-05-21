@@ -7,6 +7,10 @@ using namespace std;
 #define MAX_KH 100
 
 
+
+
+
+// DANG KI & DANG NHAP (HuuHieu)
 struct User{
     string tendangnhap;
     string matkhau;
@@ -67,7 +71,7 @@ void TrangChuAdmin(User &admin){
             case 1: break;
             case 2: break;
             case 3: break;
-            case 4: break; // chua fix duoc
+            case 4: break; 
             case 5: break;
             case 0: break;
             default: cout <<"Lua chon khong hop le!\n";
