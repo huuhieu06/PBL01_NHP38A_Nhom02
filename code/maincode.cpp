@@ -7,47 +7,46 @@ using namespace std;
 #define MAX_KH 100
 
 // Phan dang ky, dang nhap tai khoan dung bang class
-class User{
-    private:
-        string tendangnhap, matkhau, ten, vaitro;
-    public:
-        void DangKy();
-        void DangNhap();
+struct User{
+    string tendangnhap;
+    string matkhau;
+    string ten;
+    string vaitro;
 };
 User khachhang[MAX_KH];
 int SoLuongKH = 0;
-void User::DangKy(){
+void DangKy(){
     if(SoLuongKH > MAX_KH){
         cout << "He thong da day tai khoan !" << endl;
     }
+    User nguoidung;
     cout <<"Dang ky tai khoan moi: \n";
     cout <<"Ten dang nhap: ";
-    cin >>tendangnhap;
+    cin >> nguoidung.tendangnhap;
     cout <<"Mat khau: ";
-    cin >> matkhau;
+    cin >> nguoidung.matkhau;
     cout <<"Vai tro: ";
-    cin >> vaitro;
+    cin >> nguoidung.vaitro;
     cout <<"Ten nguoi dung: ";
-    cin >> ten;
+    cin >> nguoidung.ten;
     cin.ignore();
-    getline(cin,ten);
-    khachhang[SoLuongKH++] = *this;
+    getline(cin,nguoidung.ten);
+    khachhang[SoLuongKH++] = nguoidung;
     ofstream file("DuLieuTaiKhoan.txt", ios :: out | ios :: app);
-    file << tendangnhap <<" " <<matkhau<<" "<<vaitro<<" "<<ten<<endl;
+    file << nguoidung.tendangnhap <<" " <<nguoidung.matkhau<<" "<<nguoidung.vaitro<<" "<<nguoidung.ten<<endl;
     file.close();
     cout <<"Dang ky tai khoan thanh cong !\n";
 }
 int main(){
-    User kh;
     int choice;
     do{
         cout <<"\n1. Dang ky";
         cout <<"\n2. Dang nhap";
-        cout <<"\n0. Thoat";
+        cout <<"\n0. Thoat" << endl;
         cin >> choice;
         switch(choice){
             case 1:  
-                kh.DangKy();
+                DangKy();
                 break;
             case 2:
                 cout <<"Chua update";
