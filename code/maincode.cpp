@@ -6,6 +6,20 @@ using namespace std;
 #define MAX 1000
 #define MAX_TK 100
 
+class SanPham{
+    private:
+    public:
+    
+}
+
+
+
+
+
+
+
+
+
 
 
 
