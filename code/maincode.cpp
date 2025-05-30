@@ -1,87 +1,239 @@
 #include <iostream>
 #include <string>
 #include <fstream>
-#include <algorithm>
+#include <iomanip>
 using namespace std;
 #define MAX 1000
 #define MAX_TK 100
- class QuanLiNhapXuat{
 
-};
-
-
-
-
-
-
-
-
-
-
-class QuanLiSanPham{
+class QuanLiSanPham {
     private:
-
+        string maSP, tenSP, donVi, ngayNhap;
+        double giaNhap, giaBan;
+        int soLuong;
     public:
-        void ThemSanPham();
-        void HienThiDanhSach();
-        void TimSanPham();
-        void XoaSanPham();
-        void SuaSanPham();
-        void ThongKeHnagSapHet();
-        void ThongKeHangTon();
-};
-void
+        void nhap();
+        void xuat() const;
+        void sua();
+        string getMaSP() const { return maSP; }
+        string getTenSP() const { return tenSP; }
+        string getDonVi() const { return donVi; }
+        double getGiaNhap() const { return giaNhap; }
+        double getGiaBan() const { return giaBan; }
+        int getSoLuong() const { return soLuong; }
+        string getNgayNhap() const { return ngayNhap; }
+        void setThongTin(string &ma, string &ten, string &dv, double &gn, double &gb, int &sl, string &ngay);
+    };
+void QuanLiSanPham::nhap(){
+    cout << "Nhap ma hang: ";
+    cin >> maSP;
+    cin.ignore();
+    cout << "Nhap ten hang: ";
+    getline(cin, tenSP);
+    cout << "Nhap don vi tinh (cai/hop/kg...): ";
+    getline(cin, donVi);
+    cout << "Nhap gia nhap: ";
+    cin >> giaNhap;
+    cout << "Nhap gia ban: ";
+    cin >> giaBan;
+    cout << "Nhap so luong ton kho: ";
+    cin >> soLuong;
+    cin.ignore();
+    cout << "Nhap ngay nhap gan nhat (dd/mm/yyyy): ";
+    getline(cin, ngayNhap);
+}
+void QuanLiSanPham::xuat() const {
+    cout << left << setw(10) << maSP
+                << setw(20) << tenSP
+                << setw(10) << donVi
+                << setw(10) << giaNhap
+                << setw(10) << giaBan
+                << setw(10) << soLuong
+                << setw(15) << ngayNhap << endl;
+}
+void QuanLiSanPham::sua(){
+     cout << "[SUA] San pham " << maSP << ":\n";
+            nhap();
+}
+void QuanLiSanPham::setThongTin(string &ma, string &ten, string &dv, double &gn, double &gb, int &sl, string &ngay){
+        maSP = ma;
+        tenSP = ten;
+        donVi = dv;
+        giaNhap = gn;
+        giaBan = gb;
+        soLuong = sl;
+        ngayNhap = ngay;
+}
+
+// LỚP SẢN PHẨMPHẨM
 class SanPham{
     private:
-        string MaHang;
-        string TenHang;
-        string DVT;
-        string NgayNhapHang;
-        int SoLuong;
+        QuanLiSanPham danhSach[MAX];
+        int soLuongSP;
     public:
-        void ThemSanPham(); // chua lam
-        void HienThiSanPham();
-        void ghiFile(const string &tenFile);
-        void xuatFile(const string &tenFile);
+        SanPham() {
+            soLuongSP = 0;
+        }
+        void themSanPham();
+        void hienThiDanhSach() const;
+        void suaSanPham();
+        void xoaSanPham();
+        void timSanPham() const;
+        void baoCaoDoanhThu() const ;
+        void hangTonKho() const;
+        void hangSapHet() const;
+        void luuFile() const;
+        void docFile();
+        void setThongTin();
 };
-// Hàm để hiện thị file danh sách hàng hóa đã nhập từ file txttxt
-void SanPham::xuatFile(const string &tenFile){
-    ofstream fout(tenFile, ios::app);
-    if(!fout){
-        cout <<"Khong mo duoc file :((";
+void SanPham::themSanPham(){
+    if (soLuongSP >= MAX){
+        cout << "Danh sach day!\n";
         return;
     }
-    fout << MaHang <<" ";
-    fout << TenHang <<" ";
-    fout << DVT <<" ";
-    fout << SoLuong <<" ";
-    fout << NgayNhapHang <<endl;
-    fout.close();
+    cout << "\n=== Them san pham thu " << soLuongSP + 1 << " ===\n";
+    danhSach[soLuongSP].nhap();
+    soLuongSP++;
+    luuFile(); // lưu lại sau khi thêm
 }
-// Hàm lưu lại thông tin hàng hóa vào file txttxt
-void SanPham::ghiFile(const string &tenFile){
-    ifstream fin(tenFile);
-    if (!fin) {
-       cout << "Khong the mo file de doc." << endl;
-       return;
-    }   
-    getline(fin, MaHang, ' ');
-    getline(fin, TenHang, ' ');
-    getline(fin, DVT, ' ');
-    fin >> SoLuong;
-    fin.ignore();
-    getline(fin, NgayNhapHang);
-    fin.close();
+void SanPham::hienThiDanhSach() const{
+    cout << "\n       === DANH SACH SAN PHAM ===\n";
+    cout << left << setw(10) << "MaSP"
+                << setw(20) << "Ten hang"
+                << setw(10) << "Don vi"
+                << setw(10) << "Gia nhap"
+                << setw(10) << "Gia ban"
+                << setw(10) << "So luong"
+                << setw(15) << "Ngay nhap" << endl;
+        for (int i = 0; i < soLuongSP; i++) {
+            danhSach[i].xuat();
+        }
 }
-// Hàm hiển thị sản phẩm  
-void SanPham::HienThiSanPham() {
-    cout << "Ma san pham: " << MaHang <<" ";
-    cout << "Ten san pham: " << TenHang <<" ";
-    cout << "Don vi tinh: " << DVT <<" ";
-    cout << "So luong: " << SoLuong <<" ";
-    cout << "Ngay nhap hang: " << NgayNhapHang << endl;
+void SanPham::suaSanPham(){
+    string ma;
+    cout << "Nhap ma san pham can sua: ";
+    cin >> ma;
+    for (int i = 0; i < soLuongSP; i++) {
+        if (danhSach[i].getMaSP() == ma) {
+            danhSach[i].sua();
+            return;
+        }
+    }
+    cout << "Khong tim thay san pham!\n";
+}
+void SanPham::xoaSanPham(){
+    string ma;
+    cout << "Nhap ma san pham can xoa: ";
+    cin >> ma;
+    for (int i = 0; i < soLuongSP; i++) {
+        if (danhSach[i].getMaSP() == ma) {
+            for (int j = i; j < soLuongSP - 1; j++) {
+                danhSach[j] = danhSach[j + 1];
+            }
+            soLuongSP--;
+            cout << "Da xoa san pham!\n";
+            return;
+        }
+    }
+    cout << "Khong tim thay san pham!\n";
 }
 
+void SanPham::timSanPham() const {
+    string key;
+    cout << "Nhap ma hoac ten san pham can tim: ";
+    cin.ignore();
+    getline(cin, key);
+    bool found = false;
+    for (int i = 0; i < soLuongSP; i++) {
+        if (danhSach[i].getMaSP() == key || danhSach[i].getTenSP().find(key) != string::npos) {
+            danhSach[i].xuat();
+            found = true;
+        }
+    }
+    if (!found) cout << "Khong tim thay san pham!\n";
+}
+
+void SanPham::baoCaoDoanhThu() const {
+    double tongDoanhThu = 0;
+    for (int i = 0; i < soLuongSP; i++) {
+        double doanhThuSP = danhSach[i].getGiaBan() * danhSach[i].getSoLuong();
+        tongDoanhThu += doanhThuSP;
+    }
+    cout << "Tong doanh thu (theo so luong hien co): " << fixed << setprecision(2) << tongDoanhThu << " VND\n";
+}
+
+void SanPham::hangTonKho() const {
+    cout << "\n=== DANH SACH SAN PHAM CON TON KHO ===\n";
+    bool found = false;
+    for (int i = 0; i < soLuongSP; i++) {
+        if (danhSach[i].getSoLuong() > 0) {
+            danhSach[i].xuat();
+            found = true;
+        }
+    }
+    if (!found) cout << "Khong co san pham nao ton kho.\n";
+}
+
+void SanPham::hangSapHet() const {
+    cout << "\n=== DANH SACH SAN PHAM SAP HET ===\n";
+    bool found = false;
+    for (int i = 0; i < soLuongSP; i++) {
+        if (danhSach[i].getSoLuong() > 0 && danhSach[i].getSoLuong() < 5) {
+            danhSach[i].xuat();
+            found = true;
+        }
+    }
+    if (!found) cout << "Khong co san pham nao sap het.\n";
+}
+
+
+void SanPham::luuFile() const { 
+    ofstream outFile("sanpham.txt");
+    if (!outFile) {
+        cout << "Khong the mo file de ghi!\n";
+        return;
+    }
+
+    outFile << "MaSP TenSP DonVi GiaNhap GiaBan SoLuong NgayNhap\n";
+    for (int i = 0; i < soLuongSP; i++){
+        outFile << left << setw(10) << danhSach[i].getMaSP() << setw(20)
+                << danhSach[i].getTenSP() << setw(10)
+                << danhSach[i].getDonVi() << setw(10)
+                << danhSach[i].getGiaNhap() << setw(10)
+                << danhSach[i].getGiaBan() << setw(10)
+                << danhSach[i].getSoLuong() << setw(15)
+                << danhSach[i].getNgayNhap() << endl;
+    }
+
+    outFile.close();
+    cout << "Da luu danh sach vao file sanpham.txt\n";
+}
+
+void SanPham::docFile() {
+    ifstream inFile("sanpham.txt");
+    if (!inFile) {
+        cout << "Chua co file sanpham.txt de doc!\n";
+        return;
+    }
+    soLuongSP = 0;
+    string ma, ten, dv, ngay;
+    double gn, gb;
+    int sl;
+    string line;
+    getline(inFile, line); // bỏ dòng tiêu đề
+
+    while (getline(inFile, ma)) {
+        getline(inFile, ten);
+        inFile >> dv >> gn >> gb >> sl;
+        inFile.ignore();
+        getline(inFile, ngay);
+        QuanLiSanPham sp;
+        sp.setThongTin(ma, ten, dv, gn, gb, sl, ngay);
+        danhSach[soLuongSP++] = sp;
+    }
+
+    inFile.close();
+}
 
 // DANG KI & DANG NHAP (HuuHieu)
 struct User{
@@ -133,25 +285,49 @@ void TrangChuAdmin(User &admin){
     cout <<"\nChao admin " << admin.ten << "!\n";
     cout <<"Ban dang dang nhao voi tu cach la Quan Tri Vien\n";
     SanPham SP;
-    QuanLiNhapXuat QLNX;
     int choice1;
     do{
         cout <<"\n=== TRANG CHU QUAN TRI VIEN ===\n";
-        cout <<"1. Quan Ly San Pham\n";
-        cout <<"2. Quan Ly Nhap Hang \n";
-        cout <<"3. Quan Ly Xuat Hang\n";
-        cout <<"4. Tim kiem va thong ke\n";
-        cout <<"5. Bao cao hang hoa\n";
+        cout <<"1. Them San Pham\n";
+        cout <<"2. Hien thi danh sach\n";
+        cout <<"3. Sua san pham \n";
+        cout <<"4. Xoa san pham\n";
+        cout <<"5. Tim san pham\n";
+        cout <<"6. Bao cao doanh thu\n";
+        cout <<"7. Hang ton kho\n";
+        cout <<"8. Hang sap het\n";
         cout <<"0. Quay lai\n";
         cout <<"Chon tinh nang: \n";
         cin >> choice1;
         switch (choice1){
-            case 1: break;
-            case 2: break;
-            case 3: break;
-            case 4: break; 
-            case 5: break;
-            case 0: break;
+            case 1: 
+                SP.themSanPham();
+                break;
+            case 2:
+                SP.docFile();
+                SP.hienThiDanhSach();
+                break;
+            case 3:
+                SP.suaSanPham();
+                break;
+            case 4: 
+                SP.xoaSanPham();
+                break; 
+            case 5: 
+                SP.timSanPham();
+                break;
+            case 6:
+                SP.baoCaoDoanhThu();
+                break;
+            case 7: 
+                SP.hangTonKho();
+                break;
+            case 8:
+                SP.hangSapHet();
+                break;
+            case 0:
+                cout <<"Thoat chuong trinh";
+                break;
             default: cout <<"Lua chon khong hop le!\n";
         }
     }while(choice1 != 0);
@@ -161,25 +337,29 @@ void TrangChuNhanVien(const User &nhanvien){
     cout <<"\nChao nhan vien " << nhanvien.ten << "!\n";
     cout <<"Ban dang dang nhap voi tu cach la Nhan Vien\n";
     SanPham SP;
+    SP.docFile();
     int choice2;
     do{
         cout <<"\n=== TRANG CHU NHAN VIEN ===\n";
         cout << "1. Them san pham\n";
         cout << "2. Danh sach san pham\n";
-        cout << "3. Xoa san pham\n";
+        cout << "3. Tim san pham\n";
         cout << "0. Quay lai\n";
         cin >> choice2;
         switch(choice2){
             case 1: 
-                SP.ThemSanPham();
-                SP.ghiFile("danhsachSP.txt");
+                SP.themSanPham();
                 break;
             case 2:
-                SP.xuatFile("danhsachSp.txt");
-                SP.HienThiSanPham();
+                SP.docFile();
+                SP.hienThiDanhSach();
                 break;
-            case 3: break;
-            case 0: break;
+            case 3: 
+                SP.timSanPham();
+                break;
+            case 0:
+                cout <<"Thoat chuong trinh";
+                break;
             default: cout <<"Lua chon khong hop le!\n";
         }
     }while(choice2 != 0);

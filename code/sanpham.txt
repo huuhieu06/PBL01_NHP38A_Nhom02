@@ -1,0 +1,2 @@
+MaSP TenSP DonVi GiaNhap GiaBan SoLuong NgayNhap
+1         Ca                  hop       100       120       20        30/05/2025     
