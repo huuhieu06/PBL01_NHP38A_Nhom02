@@ -32,7 +32,6 @@ class SanPham{
 
 
 
-
 #include<bits/stdc++.h>
 using namespace std;
 class Sanpham{
