@@ -1,2 +1,3 @@
-MaSP TenSP DonVi GiaNhap GiaBan SoLuong NgayNhap
-1         Ca                  hop       100       120       20        30/05/2025     
+8386	Ca Nuc Hoa	con	120	130	30	02/06/2025
+8387	Ca Ngu Bien Dong	kg	150	160	40	02/06/2025
+8388	Thit Ba Chi	kg	10	13	10	02/06/2025

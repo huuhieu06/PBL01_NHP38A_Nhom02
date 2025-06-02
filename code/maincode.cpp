@@ -46,8 +46,8 @@ void QuanLiSanPham::xuat() const {
     cout << left << setw(10) << maSP
                 << setw(20) << tenSP
                 << setw(10) << donVi
-                << setw(10) << giaNhap
-                << setw(10) << giaBan
+                << setw(10) << fixed << setprecision(2) << giaNhap
+                << setw(10) << fixed << setprecision(2) << giaBan
                 << setw(10) << soLuong
                 << setw(15) << ngayNhap << endl;
 }
@@ -84,7 +84,6 @@ class SanPham{
         void hangSapHet() const;
         void luuFile() const;
         void docFile();
-        void setThongTin();
 };
 void SanPham::themSanPham(){
     if (soLuongSP >= MAX){
@@ -116,6 +115,7 @@ void SanPham::suaSanPham(){
     for (int i = 0; i < soLuongSP; i++) {
         if (danhSach[i].getMaSP() == ma) {
             danhSach[i].sua();
+            luuFile();
             return;
         }
     }
@@ -132,6 +132,7 @@ void SanPham::xoaSanPham(){
             }
             soLuongSP--;
             cout << "Da xoa san pham!\n";
+            luuFile();
             return;
         }
     }
@@ -144,6 +145,13 @@ void SanPham::timSanPham() const {
     cin.ignore();
     getline(cin, key);
     bool found = false;
+    cout << left << setw(10) << "MaSP"
+                << setw(20) << "Ten hang"
+                << setw(10) << "Don vi"
+                << setw(10) << "Gia nhap"
+                << setw(10) << "Gia ban"
+                << setw(10) << "So luong"
+                << setw(15) << "Ngay nhap" << endl;
     for (int i = 0; i < soLuongSP; i++) {
         if (danhSach[i].getMaSP() == key || danhSach[i].getTenSP().find(key) != string::npos) {
             danhSach[i].xuat();
@@ -194,17 +202,15 @@ void SanPham::luuFile() const {
         return;
     }
 
-    outFile << "MaSP TenSP DonVi GiaNhap GiaBan SoLuong NgayNhap\n";
     for (int i = 0; i < soLuongSP; i++){
-        outFile << left << setw(10) << danhSach[i].getMaSP() << setw(20)
-                << danhSach[i].getTenSP() << setw(10)
-                << danhSach[i].getDonVi() << setw(10)
-                << danhSach[i].getGiaNhap() << setw(10)
-                << danhSach[i].getGiaBan() << setw(10)
-                << danhSach[i].getSoLuong() << setw(15)
-                << danhSach[i].getNgayNhap() << endl;
+        outFile << danhSach[i].getMaSP() << '\t'
+                << danhSach[i].getTenSP() << '\t'
+                << danhSach[i].getDonVi() << '\t'
+                << danhSach[i].getGiaNhap() << '\t'
+                << danhSach[i].getGiaBan() << '\t'
+                << danhSach[i].getSoLuong() << '\t'
+                << danhSach[i].getNgayNhap() << '\n';
     }
-
     outFile.close();
     cout << "Da luu danh sach vao file sanpham.txt\n";
 }
@@ -219,19 +225,23 @@ void SanPham::docFile() {
     string ma, ten, dv, ngay;
     double gn, gb;
     int sl;
-    string line;
-    getline(inFile, line); // bỏ dòng tiêu đề
 
-    while (getline(inFile, ma)) {
-        getline(inFile, ten);
-        inFile >> dv >> gn >> gb >> sl;
-        inFile.ignore();
+    while (getline(inFile, ma, '\t')) {
+        if (ma.empty()) break;
+        getline(inFile, ten, '\t');
+        getline(inFile, dv, '\t');
+        inFile >> gn;
+        inFile.ignore(1); // skip tab
+        inFile >> gb;
+        inFile.ignore(1); // skip tab
+        inFile >> sl;
+        inFile.ignore(1); // skip tab
         getline(inFile, ngay);
+
         QuanLiSanPham sp;
         sp.setThongTin(ma, ten, dv, gn, gb, sl, ngay);
         danhSach[soLuongSP++] = sp;
     }
-
     inFile.close();
 }
 
@@ -304,7 +314,6 @@ void TrangChuAdmin(User &admin){
                 SP.themSanPham();
                 break;
             case 2:
-                SP.docFile();
                 SP.hienThiDanhSach();
                 break;
             case 3:
@@ -351,7 +360,6 @@ void TrangChuNhanVien(const User &nhanvien){
                 SP.themSanPham();
                 break;
             case 2:
-                SP.docFile();
                 SP.hienThiDanhSach();
                 break;
             case 3: 
