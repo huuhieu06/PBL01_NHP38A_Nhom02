@@ -113,7 +113,9 @@ void QuanLiSanPham::nhapSoLuongDaBan(){
     cout << "Nhap so luong da ban cua san pham [" << maSP << " - " << tenSP << "]: ";
     cin >> sl;
     if (sl <= soLuong) {
-        SoLuongDaBan = sl;
+        SoLuongDaBan += sl;
+        soLuong -= sl;
+        cout << "Da cap nhat so luong da ban cho san pham " << endl;
     } else {
         cout << "So luong da ban khong hop le (lon hon so luong hien co)!\n";
     }
@@ -306,7 +308,7 @@ void SanPham::baoCaoDoanhThu() const {
     for (int i = 0; i < soLuongSP; i++) {
         double doanhThuSP = danhSach[i].getGiaBan() * danhSach[i].getSoLuongDaBan();
         tongDoanhThu += doanhThuSP;
-        cout <<"San pham da ban duoc: "<< danhSach[i].getSoLuongDaBan() <<" -"<<" Gia: "<<danhSach[i].getGiaBan()<<endl;
+        cout <<"San pham da ban duoc: "<<danhSach[i].getTenSP()<<" - "<< danhSach[i].getSoLuongDaBan() <<" -"<<" Gia: "<<danhSach[i].getGiaBan()<<endl;
     }
     cout << "Tong doanh thu san pham da ban duoc: " << fixed << setprecision(2) << tongDoanhThu << " VND\n";
 }
