@@ -1,18 +1,17 @@
+// File tham khảo phần đăng ký & đăng nhập
+// Chúng em tham khảo cấu trúc của phần này và kiểm tra ở phần đăng nhập
 #include<iostream>
 #include<fstream>
 using namespace std;
-
 class temp{
     string userName, Email, password;
     string searchName, searchPass, searchEmail;
     fstream file;
-    
 public:
     void login();
     void signUP();
     void forgot();
 };
-
 void temp::signUP(){
     cout<<"\nEnter Your User Name :: ";
     getline(cin,userName);
@@ -25,14 +24,12 @@ void temp::signUP(){
     file<<userName<<"*"<<Email<<"*"<<password<<endl;
     file.close();
 }
-
 void temp::login(){
     cout<<"----------LOGIN---------"<<endl;
     cout<<"Enter Your User Name :: "<<endl;
     getline(cin,searchName);
     cout<<"Enter Your Password :: "<<endl;
     getline(cin,searchPass);
-
     file.open("loginData.txt",ios :: in);
     while(getline(file,userName,'*') && getline(file,Email,'*') && getline(file,password,'\n')){
         if(userName == searchName){
