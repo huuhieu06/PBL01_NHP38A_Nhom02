@@ -44,8 +44,36 @@ class QuanLiSanPham {
         void setSoLuongDaBan(int sl) {
             SoLuongDaBan = sl;
         }
-
-        void setThongTin(string &ma, string &ten, string &dv, double &gn, double &gb, int &sl, string &ngay);
+           void setMaSP(const string &ma) {
+            maSP = ma;
+        }
+        void setTenSP(const string &ten) {
+            tenSP = ten;
+        }
+        void setDonVi(const string &dv) {
+            donVi = dv;
+        }
+        void setGiaNhap(double gn) {
+            giaNhap = gn;
+        }
+        void setGiaBan(double gb) {
+            giaBan = gb;
+        }
+        void setSoLuong(int sl) {
+            soLuong = sl;
+        }
+        void setNgayNhap(const string &ngay) {
+            ngayNhap = ngay;
+        }
+        void setThongTin(string &ma, string &ten, string &dv, double &gn, double &gb, int &sl, string &ngay){
+            maSP = ma;
+            tenSP = ten;
+            donVi = dv;
+            giaNhap = gn;
+            giaBan = gb;
+            soLuong = sl;
+            ngayNhap = ngay;
+        }
     };
 
 void QuanLiSanPham::nhap(){
@@ -73,7 +101,8 @@ void QuanLiSanPham::xuat() const {
                 << setw(10) << fixed << setprecision(2) << giaNhap
                 << setw(10) << fixed << setprecision(2) << giaBan
                 << setw(10) << soLuong
-                << setw(15) << ngayNhap << endl;
+                << setw(15) << ngayNhap
+                << setw(15) << SoLuongDaBan << endl;
 }
 void QuanLiSanPham::sua(){
      cout << "[SUA] San pham " << maSP << ":\n";
@@ -90,18 +119,8 @@ void QuanLiSanPham::nhapSoLuongDaBan(){
     }
 }
 
-void QuanLiSanPham::setThongTin(string &ma, string &ten, string &dv, double &gn, double &gb, int &sl, string &ngay){
-        maSP = ma;
-        tenSP = ten;
-        donVi = dv;
-        giaNhap = gn;
-        giaBan = gb;
-        soLuong = sl;
-        ngayNhap = ngay;
-}
-
-// LỚP SẢN PHẨMPHẨM
-class SanPham{
+// LỚP SẢN PHẨM
+class SanPham:public QuanLiSanPham {
     private:
         QuanLiSanPham danhSach[MAX];
         int soLuongSP;
@@ -132,14 +151,15 @@ void SanPham::themSanPham(){
     luuFile(); // lưu lại sau khi thêm
 }
 void SanPham::hienThiDanhSach() const{
-    cout << "\n       === DANH SACH SAN PHAM ===\n";
+    cout << "\n            === DANH SACH SAN PHAM ===  \n";
     cout << left << setw(10) << "MaSP"
                 << setw(20) << "Ten hang"
                 << setw(10) << "Don vi"
                 << setw(10) << "Gia nhap"
                 << setw(10) << "Gia ban"
                 << setw(10) << "So luong"
-                << setw(15) << "Ngay nhap" << endl;
+                << setw(15) << "Ngay nhap"
+                << setw(15) << "Da ban" << endl;
         for (int i = 0; i < soLuongSP; i++) {
             danhSach[i].xuat();
         }
@@ -149,10 +169,81 @@ void SanPham::suaSanPham(){
     cout << "Nhap ma san pham can sua: ";
     cin >> ma;
     for (int i = 0; i < soLuongSP; i++) {
-        if (danhSach[i].getMaSP() == ma) {
-            danhSach[i].sua();
-            luuFile();
-            return;
+    if (danhSach[i].getMaSP() == ma) {
+        cout << "Thong tin san pham truoc khi sua:\n";
+        danhSach[i].xuat();
+        cout <<"Chon thong tin can sua:\n";
+        cout <<"1. Ma san pham\n";
+        cout <<"2. Ten san pham\n";
+        cout <<"3. Don vi\n";
+        cout <<"4. Gia nhap\n";
+        cout <<"5. Gia ban\n";
+        cout <<"6. So luong\n";
+        cout <<"7. Ngay nhap\n";
+        cout <<"0. Thoat\n";
+        int choice;
+        do {
+            cout << "Nhap lua chon: ";
+            cin >> choice;
+            switch (choice) {
+                case 1: {
+                    string maMoi;
+                    cout << "Nhap ma san pham moi: ";
+                    cin >> maMoi;
+                    danhSach[i].setMaSP(maMoi);
+                    break;
+                }
+                case 2: {
+                    string tenMoi;
+                    cout << "Nhap ten san pham moi: ";
+                    cin.ignore();
+                    getline(cin, tenMoi);
+                    danhSach[i].setTenSP(tenMoi);
+                    break;
+                }
+                case 3: {
+                    string dvMoi;
+                    cout << "Nhap don vi moi: ";
+                    cin.ignore();
+                    getline(cin, dvMoi);
+                    danhSach[i].setDonVi(dvMoi);
+                    break;
+                }
+                case 4: {
+                    double gnMoi;
+                    cout << "Nhap gia nhap moi: ";
+                    cin >> gnMoi;
+                    danhSach[i].setGiaNhap(gnMoi);
+                    break;
+                }
+                case 5: {
+                    double gbMoi;
+                    cout << "Nhap gia ban moi: ";
+                    cin >> gbMoi;
+                    danhSach[i].setGiaBan(gbMoi);
+                    break;
+                }
+                case 6: {
+                    int slMoi;
+                    cout << "Nhap so luong moi: ";
+                    cin >> slMoi;
+                    danhSach[i].setSoLuong(slMoi);
+                    break;
+                }
+                case 7: {
+                    string ngayMoi;
+                    cout << "Nhap ngay nhap moi (dd/mm/yyyy): ";
+                    cin.ignore();
+                    getline(cin, ngayMoi);
+                    danhSach[i].setNgayNhap(ngayMoi);
+                    break;
+                }
+                case 0:
+                    return; // Thoat
+                default:
+                    cout << "Lua chon khong hop le!\n";
+                }
+            } while (choice != 0);
         }
     }
     cout << "Khong tim thay san pham!\n";
@@ -215,6 +306,7 @@ void SanPham::baoCaoDoanhThu() const {
     for (int i = 0; i < soLuongSP; i++) {
         double doanhThuSP = danhSach[i].getGiaBan() * danhSach[i].getSoLuongDaBan();
         tongDoanhThu += doanhThuSP;
+        cout <<"San pham da ban duoc: "<< danhSach[i].getSoLuongDaBan() <<" -"<<" Gia: "<<danhSach[i].getGiaBan()<<endl;
     }
     cout << "Tong doanh thu san pham da ban duoc: " << fixed << setprecision(2) << tongDoanhThu << " VND\n";
 }
@@ -377,18 +469,22 @@ void TrangChuAdmin(User &admin){
     SP.docFile();
     int choice1;
     do{
-        cout <<"\n=== TRANG CHU QUAN TRI VIEN ===\n";
-        cout <<"1. Them San Pham\n";
-        cout <<"2. Hien thi danh sach\n";
-        cout <<"3. Sua san pham \n";
-        cout <<"4. Xoa san pham\n";
-        cout <<"5. Tim san pham\n";
-        cout <<"6. Nhap so hang da ban\n";
-        cout <<"7. Bao cao doanh thu\n";
-        cout <<"8. Hang ton kho\n";
-        cout <<"9. Hang sap het\n";
-        cout <<"0. Quay lai\n";
-        cout <<"Chon tinh nang: \n";
+        cout << "\n";
+        cout << ".=============================================.\n";
+        cout << "|      === TRANG CHU QUAN TRI VIEN ===        |\n";
+        cout << "|---------------------------------------------|\n";
+        cout << "|        1. Them San Pham                     |\n";
+        cout << "|        2. Hien thi danh sach                |\n";
+        cout << "|        3. Sua san pham                      |\n";
+        cout << "|        4. Xoa san pham                      |\n";
+        cout << "|        5. Tim san pham                      |\n";
+        cout << "|        6. Nhap so hang da ban               |\n";
+        cout << "|        7. Bao cao doanh thu                 |\n";
+        cout << "|        8. Hang ton kho                      |\n";
+        cout << "|        9. Hang sap het                      |\n";
+        cout << "|        0. Quay lai                          |\n";
+        cout << ".=============================================.\n";
+        cout << "Chon tinh nang: ";
         cin >> choice1;
         switch (choice1){
             case 1: 
@@ -433,12 +529,16 @@ void TrangChuNhanVien(const User &nhanvien){
     SP.docFile();
     int choice2;
     do{
-        cout <<"\n=== TRANG CHU NHAN VIEN ===\n";
-        cout << "1. Them san pham\n";
-        cout << "2. Danh sach san pham\n";
-        cout << "3. Tim san pham\n";
-        cout << "4. Nhap so luong da ban\n";
-        cout << "0. Quay lai\n";
+        cout << "\n";
+        cout << ".=======================================.\n";
+        cout << "|       === TRANG CHU NHAN VIEN ===     |\n";
+        cout << "|---------------------------------------|\n";
+        cout << "|       1. Them san pham                |\n";
+        cout << "|       2. Danh sach san pham           |\n";
+        cout << "|       3. Tim san pham                 |\n";
+        cout << "|       4. Nhap so luong da ban         |\n";
+        cout << "|       0. Quay lai                     |\n";
+        cout << ".=======================================.\n";
         cin >> choice2;
         switch(choice2){
             case 1: 
@@ -465,8 +565,15 @@ int main(){
     docTaiKhoan();
     int choice;
     while (true) {
-        cout << "\n===== MENU =====\n";
-        cout << "1. Dang ky\n2. Dang nhap\n0. Thoat\nChon: ";
+        cout << "\n";
+        cout << ".===================.\n";
+        cout << "|    === MENU ===   |\n";
+        cout << "|-------------------| \n";
+        cout << "|   1. Dang ky      |\n";
+        cout << "|   2. Dang nhap    |\n";
+        cout << "|   0. Thoat        |\n";
+        cout << ".===================. \n";
+        cout << "Chon: ";
         cin >> choice;
         if (choice == 1){
             DangKy();
