@@ -380,10 +380,9 @@ void SanPham::docFile() {
         inFile.ignore(1); // skip tab
         inFile >> sl;
         inFile.ignore(1); // skip tab
+        getline(inFile, ngay);
         inFile >> slDaBan;
         inFile.ignore(1);
-        getline(inFile, ngay);
-
         QuanLiSanPham sp;
         sp.setThongTin(ma, ten, dv, gn, gb, sl, ngay);
         sp.setSoLuongDaBan(slDaBan);
@@ -391,7 +390,6 @@ void SanPham::docFile() {
     }
     inFile.close();
 }
-
 // DANG KI & DANG NHAP (HuuHieu)
 struct User{
     string tendangnhap;
@@ -532,15 +530,16 @@ void TrangChuNhanVien(const User &nhanvien){
     int choice2;
     do{
         cout << "\n";
-        cout << ".=======================================.\n";
-        cout << "|       === TRANG CHU NHAN VIEN ===     |\n";
-        cout << "|---------------------------------------|\n";
-        cout << "|       1. Them san pham                |\n";
-        cout << "|       2. Danh sach san pham           |\n";
-        cout << "|       3. Tim san pham                 |\n";
-        cout << "|       4. Nhap so luong da ban         |\n";
-        cout << "|       0. Quay lai                     |\n";
-        cout << ".=======================================.\n";
+        cout << "          .=======================================.\n";
+        cout << "          |       === TRANG CHU NHAN VIEN ===     |\n";
+        cout << "          |---------------------------------------|\n";
+        cout << "          |       1. Them san pham                |\n";
+        cout << "          |       2. Danh sach san pham           |\n";
+        cout << "          |       3. Tim san pham                 |\n";
+        cout << "          |       4. Nhap so luong da ban         |\n";
+        cout << "          |       0. Quay lai                     |\n";
+        cout << "          .=======================================.\n";
+        cout <<"           Chon tinh nang:       ";
         cin >> choice2;
         switch(choice2){
             case 1: 
@@ -568,14 +567,14 @@ int main(){
     int choice;
     while (true) {
         cout << "\n";
-        cout << ".===================.\n";
-        cout << "|    === MENU ===   |\n";
-        cout << "|-------------------| \n";
-        cout << "|   1. Dang ky      |\n";
-        cout << "|   2. Dang nhap    |\n";
-        cout << "|   0. Thoat        |\n";
-        cout << ".===================. \n";
-        cout << "Chon: ";
+        cout << "            .===================.\n";
+        cout << "            | === TRANG CHU === |\n";
+        cout << "            |-------------------| \n";
+        cout << "            |   1. Dang ky      |\n";
+        cout << "            |   2. Dang nhap    |\n";
+        cout << "            |   0. Thoat        |\n";
+        cout << "            .===================. \n";
+        cout << "      Moi ban chon tinh nang: ";
         cin >> choice;
         if (choice == 1){
             DangKy();
