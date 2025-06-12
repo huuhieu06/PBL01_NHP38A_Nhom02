@@ -15,7 +15,6 @@ class QuanLiSanPham {
     public:
         void nhap();
         void xuat() const;
-        void sua();
         void nhapSoLuongDaBan();
         string getMaSP() const{
             return maSP;
@@ -104,10 +103,7 @@ void QuanLiSanPham::xuat() const {
                 << setw(15) << ngayNhap
                 << setw(15) << SoLuongDaBan << endl;
 }
-void QuanLiSanPham::sua(){
-     cout << "[SUA] San pham " << maSP << ":\n";
-            nhap();
-}
+
 void QuanLiSanPham::nhapSoLuongDaBan(){
     int sl;
     cout << "Nhap so luong da ban cua san pham [" << maSP << " - " << tenSP << "]: ";
@@ -316,6 +312,14 @@ void SanPham::baoCaoDoanhThu() const {
 void SanPham::hangTonKho() const {
     cout << "\n=== DANH SACH SAN PHAM CON TON KHO ===\n";
     bool found = false;
+    cout << left << setw(10) << "MaSP"
+                << setw(20) << "Ten hang"
+                << setw(10) << "Don vi"
+                << setw(10) << "Gia nhap"
+                << setw(10) << "Gia ban"
+                << setw(10) << "So luong"
+                << setw(15) << "Ngay nhap"
+                << setw(15) << "Da ban" << endl;
     for (int i = 0; i < soLuongSP; i++) {
         if (danhSach[i].getSoLuong() > 0) {
             danhSach[i].xuat();
@@ -352,7 +356,7 @@ void SanPham::luuFile() const {
                 << danhSach[i].getGiaNhap() << '\t'
                 << danhSach[i].getGiaBan() << '\t'
                 << danhSach[i].getSoLuong() << '\t'
-                << danhSach[i].getNgayNhap() << '\n'
+                << danhSach[i].getNgayNhap() << '\t'
                 << danhSach[i].getSoLuongDaBan() << '\n'; 
     }
     outFile.close();
@@ -561,20 +565,33 @@ void TrangChuNhanVien(const User &nhanvien){
         }
     }while(choice2 != 0);
 }
+void ThongTin(){
+    cout << " -----------------------------------------------" << endl;
+    cout << "|           THONG TIN QUAN LY HE THONG          |" << endl;
+    cout << "|-----------------------------------------------|" << endl;
+    cout << "| Thanh vien:                                   |" << endl;
+    cout << "|     Tran Huu Hieu             24DT1           |" << endl;
+    cout << "|     Nguyen Thien Nhan         24VDT           |" << endl;
+    cout << "| ----------------------------------------------|" << endl;
+    cout << "|  Giang vien: Nguyen Duy Nhat Vien             |" << endl;
+    cout << " -----------------------------------------------" << endl;
+    cout << endl;
+}
 // Hàm main chính  
 int main(){
     docTaiKhoan();
     int choice;
     while (true) {
         cout << "\n";
-        cout << "            .===================.\n";
-        cout << "            | === TRANG CHU === |\n";
-        cout << "            |-------------------| \n";
-        cout << "            |   1. Dang ky      |\n";
-        cout << "            |   2. Dang nhap    |\n";
-        cout << "            |   0. Thoat        |\n";
-        cout << "            .===================. \n";
-        cout << "      Moi ban chon tinh nang: ";
+        cout << "            .======================================.\n";
+        cout << "            |  === HE THONG QUAN LY HANG HOA  ===  |\n";
+        cout << "            |--------------------------------------| \n";
+        cout << "            |       1. Dang ky                     |\n";
+        cout << "            |       2. Dang nhap                   |\n";
+        cout << "            |       3. Thong tin quan ly he thong  |\n";
+        cout << "            |       0. Thoat                       |\n";
+        cout << "            .======================================. \n";
+        cout << "            Moi ban chon tinh nang: ";
         cin >> choice;
         if (choice == 1){
             DangKy();
@@ -587,6 +604,8 @@ int main(){
                     TrangChuNhanVien(taikhoan[index]);
                 }
             }
+        }else if(choice == 3){
+            ThongTin();
         } else {
             break;
         }
