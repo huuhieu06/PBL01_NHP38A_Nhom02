@@ -1,2 +1,4 @@
-1. Login & Logup: https://drive.google.com/drive/folders/1DC5fTJ82Qn_o2xcvO69HGYegaUIq7JBr
-2. inFile & OutFile: https://cplusplus.com/doc/tutorial/files/
+[1]. Login & Logup: https://drive.google.com/drive/folders/1DC5fTJ82Qn_o2xcvO69HGYegaUIq7JBr
+[2]. inFile & OutFile: https://cplusplus.com/doc/tutorial/files/
+[3]. https://drive.google.com/drive/folders/1-wUkSRHIRrgNkI1NUsP5bcHGtIklT26w.
+[4].https://als.com.vn/phuong-phap-quan-ly-hang-ton-kho-hieu-qua.
