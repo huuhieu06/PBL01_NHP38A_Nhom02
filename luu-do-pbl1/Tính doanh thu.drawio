@@ -1,0 +1,83 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/27.0.9 Chrome/134.0.6998.205 Electron/35.4.0 Safari/537.36" version="27.0.9">
+  <diagram name="Page-1" id="gWtGwUSr7kihW7nj0KZB">
+    <mxGraphModel dx="563" dy="547" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="DlDDimdX8go6pa4tLuBK-11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="DlDDimdX8go6pa4tLuBK-1" target="DlDDimdX8go6pa4tLuBK-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-1" value="Bắt đầu&amp;nbsp;" style="ellipse;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="370" y="90" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="DlDDimdX8go6pa4tLuBK-2" target="DlDDimdX8go6pa4tLuBK-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-2" value="Tổng doanh thu = 0" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="360" y="220" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="DlDDimdX8go6pa4tLuBK-3" target="DlDDimdX8go6pa4tLuBK-7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-3" value="i = 0" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="370" y="340" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="DlDDimdX8go6pa4tLuBK-7" target="DlDDimdX8go6pa4tLuBK-8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="DlDDimdX8go6pa4tLuBK-7" target="DlDDimdX8go6pa4tLuBK-21" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="770" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="770" y="500" />
+              <mxPoint x="770" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-7" value="i &amp;lt; Số lượng sản phẩm" style="rhombus;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="330" y="460" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="DlDDimdX8go6pa4tLuBK-8" target="DlDDimdX8go6pa4tLuBK-9" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-8" value="Doanh thu sản phẩm = Giá sản phẩm x Số lượng đã bán" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="200" y="600" width="460" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="DlDDimdX8go6pa4tLuBK-9" target="DlDDimdX8go6pa4tLuBK-17" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="770" />
+              <mxPoint x="140" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-9" value="Tổng doanh thu = Tổng doang thu + Doanh thu sản phẩm" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="270" y="740" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-10" value="Kết thúc" style="ellipse;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="370" y="950" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="DlDDimdX8go6pa4tLuBK-17" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-17" value="i = i + 1" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="205" y="400" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="DlDDimdX8go6pa4tLuBK-21" target="DlDDimdX8go6pa4tLuBK-10" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-21" value="Xuất Tổng doanh thu" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;" parent="1" vertex="1">
+          <mxGeometry x="345" y="850" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-23" value="True" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="440" y="540" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="DlDDimdX8go6pa4tLuBK-24" value="False" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="530" y="460" width="60" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
